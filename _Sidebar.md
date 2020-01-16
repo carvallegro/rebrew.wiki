@@ -1,6 +1,6 @@
 **Guidelines**
-   * [Coding](./Coding_Guidelines.md)
-   * [Git](./Git_Guidelines.md)
+   * [Coding](Coding-Guidelines)
+   * [Git](Git-Guidelines)
 
 **Design**
    * [Races](./Races.md)
