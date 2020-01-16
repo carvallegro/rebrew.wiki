@@ -3,6 +3,6 @@
    * [Git](Git-Guidelines)
 
 **Design**
-   * [Races](./Races.md)
-   * [Feats](./Feats.md)
-   * [Spells](./Spells.md)
+   * [Races](Races)
+   * [Feats](Feats)
+   * [Spells](Spells)
