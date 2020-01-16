@@ -1,10 +1,14 @@
 
-If not, then make sure that:
+## Branching model
 
-a. You have done your changes in a separate branch. Branches MUST have descriptive names that start with either the fix/ or feature/ prefixes. Good examples are: fix/signin-issue or feature/issue-templates.
+Inspired by [this article](https://nvie.com/posts/a-successful-git-branching-model/) by Vincent Driessen we want to make sure that we have a clean tree state. To this date we do not have a `develop` branch, only `master`. 
 
-b. You have a descriptive commit message with a short title (first line).
+When creating a branch make sure to follow those naming conventions:
+- `feature/[ISSUE_NUMBER]_name_of_the_feature`
+- `bugfix/[ISSUE_NUMBER]_name_of_the_fix`
+- `hotfix/fix_name`
 
-c. You have only one commit (if not, squash them into one commit).
+## Conventional Commits
 
-SEMANTIC COMMITs
+Down the line we will introduce an automatic semantic versioning of the releases. To facilitate this we've adopted the [Conventional Commit](https://www.conventionalcommits.org) specs.
+Make sure that at least one commit of your working branch reflects the changes you've made.
