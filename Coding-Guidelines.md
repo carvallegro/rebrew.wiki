@@ -1,6 +1,28 @@
-# Coding Guidelines
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
-# Table of Contents
+- [ECMAScript 6 rules](#ecmascript-6-rules)
+  - [Clean Code](#clean-code)
+  - [Functional programming](#functional-programming)
+  - [Immutability](#immutability)
+  - [Do not use semi-colons](#do-not-use-semi-colons)
+  - [Arrow functions](#arrow-functions)
+    - [One line functions](#one-line-functions)
+    - [One parameter functions](#one-parameter-functions)
+  - [Imports](#imports)
+  - [Don't rewrite the wheel](#dont-rewrite-the-wheel)
+- [React Rules](#react-rules)
+  - [Prefer functional components](#prefer-functional-components)
+  - [Props](#props)
+    - [Props destructuring](#props-destructuring)
+    - [Function Props Default value](#function-props-default-value)
+  - [High-Order Component](#high-order-component)
+  - [Styled-Components / Emotion](#styled-components--emotion)
+- [Redux Rules](#redux-rules)
+  - [Flat Structures](#flat-structures)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## ECMAScript 6 rules
 
