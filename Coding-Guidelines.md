@@ -169,7 +169,16 @@ A rule of thumb is to choose a solution with a lot of traction from the communit
 
 ### Component structure
 
-TODO
+To facilitate testing and avoid files that are too long, each component's folder should be organised that way:
+
+```
+componentName/
+    index.js        This file exports the default intented component to be used.
+    component.js    Contains the pure React component (no Redux matter)
+    connect.js      If applicable, contains the Redux matter, it will export the `connect(x, y)` result.
+    styles.js       Contains all of the components created with emotion.
+    stories.js      Contains the Storybook stories that double as tests.
+```
 
 ### Prefer functional components
 
