@@ -152,20 +152,12 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { compose, withStateHandlers } from 'recompose'
 
-import {
-  Hint as SelectHint,
-  Item,
-  Label as SelectLabel,
-  Select,
-  SelectField
-} from '@zendeskgarden/react-select'
-
 import { TagsWrapper, TagsFlexWrapper, TagStyled, TagButton, TagIcon, Input, BeforeAfterField, TextFieldWrapper } from './styles'
 ```
 
 ### Don't rewrite the wheel
 
-When designing a solution and in need of a new code feature, avoid crafting something on your own. Instead, look into Zendesk made solutions. If nothing has been done, look into Open source solutions and communicate about what an ideal solution could be.
+When designing a solution and in need of a new code feature, avoid crafting something on your own. Instead, look into existing solutions. If nothing has been done, look into Open source solutions and communicate about what an ideal solution could be.
 
 A rule of thumb is to choose a solution with a lot of traction from the community. A small project has a lot of chance to die after some times and won't present all of the needed features.
 
@@ -175,9 +167,15 @@ A rule of thumb is to choose a solution with a lot of traction from the communit
 
 ## React Rules
 
+### Component structure
+
+TODO
+
 ### Prefer functional components
 
 By using Redux, most components don't need a state and even fewer of them actually need to use any of the [React component lifecycle](https://reactjs.org/docs/state-and-lifecycle.html#adding-lifecycle-methods-to-a-class). So unless we are in one of those cases, using a functional component is the recommended way.
+
+If you need use state, prefer the use of the `useState` React Hook
 
 ```jsx
 // ✗ Not OK
@@ -245,8 +243,6 @@ Further reading:
 
 ### Styled-Components / Emotion
 
-TODO: @emotion/styled
-
 For consistency with Bold and produce a more readable JSX, using [`@emotion`](https://emotion.sh/docs/introduction) is encouraged. It is a powerful library that allows to create CSS-in-JS components and bring React props and styling closer together. In this project we will be using the `@emotion/styled` module that allows to use the `styled-components` syntax.
 
 **Resources:**
@@ -261,6 +257,38 @@ For consistency with Bold and produce a more readable JSX, using [`@emotion`](ht
 
 ## Redux Rules
 
+### Redux toolkit
+
+Redux is a fairly complex state management library and, between the reducers, selectors, actions and action-types, it involves a lot of boilerplate code. To facilitate development, Redux recently released [Redux Toolkit](https://github.com/reduxjs/redux-toolkit) a dependency packaging different helpers.
+
+We are heavily relying on this library so make sure to use it when touching at the redux code.
+
+### Packaging by feature, not layer
+
+The most common packaging method for Redux code is to split it by layers (reducers, actions, selectors...). This is a valid method. However, as the codebase grows this packaging method gets messy and it becomes harder to maintain the code.
+
+This is why we chose to package our Redux code by feature. It means that each reducer, action and such will be grouped together according to which entity of the store they're interacting with.
+
+**Example:**
+```
+redux/
+    classes/                Contains all of the code related to the class object
+        reducer.js
+        actions.js
+        action-types.js
+        selectors.js
+    spell/                  Contains all of the code related to the spells
+        reducer.js
+        actions.js
+        action-types.js
+        selectors.js
+    selectors.js            This selector file sits one level higher and contains selectors that are tied to multiple things. ex: "Select the spells of a given class"
+```
+
+**Further Reading:**
+ - [Package by features, not layers](https://hackernoon.com/package-by-features-not-layers-2d076df1964d) - César Ferreira 
+ - [Package by Feature Is Demanded](https://dzone.com/articles/package-by-feature-is-demanded) - Grzegorz Ziemoński
+
 ### Flat Structures
 
 For performance and simplicity, we refuse to have any deep reducer state. We are in favor of having a database like redux architecture.
@@ -270,3 +298,17 @@ For performance and simplicity, we refuse to have any deep reducer state. We are
 * [Why should I keep the state flat](https://stackoverflow.com/questions/38842454/why-should-i-keep-the-state-flat) - StackOverflow
 * [Normalizing State Shape](https://redux.js.org/recipes/structuringreducers/normalizingstateshape) - redux.js.org
 * [Querying a Redux Store](https://medium.com/@adamrackis/querying-a-redux-store-37db8c7f3b0f) - Adam Rackis
+
+### Selector pattern
+
+To get data from the Redux store we use what are called selectors. Selectors are generally inlined with the `mapStateToProps` function when binding Redux to a component. However we believe that it makes more sense to create the selectors closer to where its reducer(s) is. 
+
+Do remember to use the `createSelector` function from the official Redux toolkit.
+
+## Project Structure
+
+All of the source code is contained in the `src` folder. In this folder, here are the main folders 
+
+- `components`
+- `pages`
+- `redux`
